@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechNova | Technologies</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    .tech-feature-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px; align-items: center;
+      margin-bottom: 80px;
+    }
+    .tech-feature-grid.reverse { direction: rtl; }
+    .tech-feature-grid.reverse > * { direction: ltr; }
+    .tech-img {
+      border-radius: var(--radius);
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .tech-img img { width:100%; height:360px; object-fit:cover; }
+    .tech-text .label { margin-bottom: 12px; }
+    .tech-text h2 { font-size: clamp(1.6rem,3vw,2.4rem); margin-bottom: 14px; }
+    .tech-text p  { color:var(--muted); line-height:1.8; margin-bottom:14px; }
+    .tech-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    @media(max-width:820px){
+      .tech-feature-grid { grid-template-columns:1fr; }
+      .tech-feature-grid.reverse { direction:ltr; }
+    }
+
+    .tech-cards-mini {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+      gap: 16px;
+    }
+    .tcard {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:var(--radius); padding:24px 20px;
+      display:flex; align-items:flex-start; gap:14px;
+      transition:transform var(--tr), border-color var(--tr);
+    }
+    .tcard:hover { transform:translateY(-6px); border-color:rgba(0,212,255,.35); }
+    .tcard .ti {
+      width:42px; height:42px; flex-shrink:0;
+      background:rgba(0,212,255,.1); border-radius:10px;
+      display:grid; place-items:center;
+      font-size:1.1rem; color:var(--accent);
+    }
+    .tcard h4 { font-size:.92rem; margin-bottom:4px; }
+    .tcard p  { color:var(--muted); font-size:.8rem; }
+  </style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div><p>Loading</p></div>
+<button id="topBtn" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">Tech<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="tech.html">Technologies</a></li>
+      <li><a href="innovation.html">Innovations</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      <button class="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <p class="label reveal">What We Work With</p>
+  <div class="hero-line reveal"></div>
+  <h1 class="reveal">Trending <span class="text-accent">Technologies</span></h1>
+  <p class="reveal">A deep-dive into the technologies shaping the next decade — and how we leverage them to solve real-world problems.</p>
+</section>
+
+<!-- FEATURE: AI -->
+<section class="section">
+  <div class="tech-feature-grid reveal">
+    <div class="tech-text">
+      <p class="label">01 — Artificial Intelligence</p>
+      <h2>Machines That Think, Learn & Adapt</h2>
+      <p>Artificial Intelligence is the backbone of modern digital transformation. From natural language processing to computer vision, AI systems are now capable of performing tasks that once required human expertise — at scale, and in real-time.</p>
+      <p>TechNova deploys state-of-the-art foundation models, fine-tuned on domain-specific data to deliver precision solutions for healthcare, finance, logistics, and beyond.</p>
+      <div class="tech-pills">
+        <span class="tag">Large Language Models</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Generative AI</span>
+        <span class="tag">Neural Networks</span>
+      </div>
+    </div>
+    <div class="tech-img">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=900&auto=format&fit=crop" alt="AI"/>
+    </div>
+  </div>
+
+  <!-- FEATURE: Quantum -->
+  <div class="tech-feature-grid reverse reveal">
+    <div class="tech-text">
+      <p class="label">02 — Quantum Computing</p>
+      <h2>Processing Power Beyond Classical Limits</h2>
+      <p>Quantum computers harness superposition and entanglement to solve problems that would take classical computers millions of years — in seconds. Industries like pharmaceuticals, cryptography, and logistics stand to be radically transformed.</p>
+      <p>We partner with leading quantum research groups to integrate quantum algorithms into practical enterprise workflows.</p>
+      <div class="tech-pills">
+        <span class="tag">Qubits</span>
+        <span class="tag">Quantum Circuits</span>
+        <span class="tag">Post-Quantum Crypto</span>
+        <span class="tag">Hybrid Systems</span>
+      </div>
+    </div>
+    <div class="tech-img">
+      <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?q=80&w=900&auto=format&fit=crop" alt="Quantum"/>
+    </div>
+  </div>
+
+  <!-- FEATURE: IoT -->
+  <div class="tech-feature-grid reveal">
+    <div class="tech-text">
+      <p class="label">03 — Internet of Things</p>
+      <h2>Connecting the Physical & Digital Worlds</h2>
+      <p>From smart factories to precision agriculture, IoT enables real-time sensing, monitoring, and control at a scale previously unimaginable. Edge computing combined with IoT unlocks low-latency intelligence at the device level.</p>
+      <div class="tech-pills">
+        <span class="tag">Edge Computing</span>
+        <span class="tag">MQTT / CoAP</span>
+        <span class="tag">Sensor Fusion</span>
+        <span class="tag">Smart Cities</span>
+      </div>
+    </div>
+    <div class="tech-img">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=900&auto=format&fit=crop" alt="IoT"/>
+    </div>
+  </div>
+</section>
+
+<!-- MORE TECH GRID -->
+<section class="section" style="background:var(--bg2); padding:80px 6%;">
+  <div class="section-header reveal">
+    <p class="label">Also In Our Stack</p>
+    <h2>More Technologies</h2>
+  </div>
+  <div class="tech-cards-mini stagger">
+    <div class="tcard">
+      <div class="ti"><i class="fas fa-chart-line"></i></div>
+      <div><h4>Machine Learning</h4><p>Algorithms that improve automatically through data and experience.</p></div>
+    </div>
+    <div class="tcard">
+      <div class="ti"><i class="fas fa-vr-cardboard"></i></div>
+      <div><h4>AR / VR</h4><p>Immersive digital experiences for training, retail, and entertainment.</p></div>
+    </div>
+    <div class="tcard">
+      <div class="ti"><i class="fab fa-bitcoin"></i></div>
+      <div><h4>Blockchain</h4><p>Decentralised, tamper-proof ledgers for the next-gen economy.</p></div>
+    </div>
+    <div class="tcard">
+      <div class="ti"><i class="fas fa-leaf"></i></div>
+      <div><h4>Green Tech</h4><p>Renewable energy systems and sustainable digital infrastructure.</p></div>
+    </div>
+    <div class="tcard">
+      <div class="ti"><i class="fas fa-shield-halved"></i></div>
+      <div><h4>Cybersecurity</h4><p>Zero-trust architectures and threat intelligence platforms.</p></div>
+    </div>
+    <div class="tcard">
+      <div class="ti"><i class="fas fa-cloud"></i></div>
+      <div><h4>Cloud Native</h4><p>Kubernetes, serverless, and microservices at enterprise scale.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="font-size:1.3rem;">Tech<span>Nova</span></a>
+      <p>Empowering the future through technology, innovation, and intelligent design.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="tech.html">Technologies</a></li>
+        <li><a href="innovation.html">Innovations</a></li>
+        <li><a href="contact.html">Get a Quote</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px;">Stay ahead of the curve.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="you@email.com" required aria-label="Email"/>
+        <button type="submit">→</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 TechNova. All Rights Reserved.</p>
+    <p style="color:var(--muted);">Built with precision & passion.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
